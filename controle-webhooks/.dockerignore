@@ -1,0 +1,16 @@
+.gradle/
+build/
+out/
+.gradle/
+.gradle/*
+.gradle
+.gradle-cache
+*.iml
+*.class
+*.jar
+.idea/
+.git/
+.gitignore
+**/local.properties
+**/.DS_Store
+
