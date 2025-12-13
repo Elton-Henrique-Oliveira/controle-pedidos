@@ -1,6 +1,5 @@
 package com.br.elton.tecnologia.controle_pedidos.domain.webhooks
 
-import com.br.elton.tecnologia.controle_pedidos.domain.store.Store
 import com.br.elton.tecnologia.controle_pedidos.domain.order.enums.OrderStatus
 import jakarta.persistence.*
 
@@ -19,7 +18,6 @@ data class Webhook(
     @Column(nullable = false)
     var callbackUrl: String,
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "store_id", nullable = false)
-    var store: Store
+    @Column(nullable = false)
+    var storeId: String
 )
