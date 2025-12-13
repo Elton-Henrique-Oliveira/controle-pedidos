@@ -1,4 +1,4 @@
-package com.elton.tecnologia.controle_pedidos
+package com.br.elton.tecnologia.controle_pedidos
 
 import org.springframework.boot.autoconfigure.SpringBootApplication
 import org.springframework.boot.runApplication
