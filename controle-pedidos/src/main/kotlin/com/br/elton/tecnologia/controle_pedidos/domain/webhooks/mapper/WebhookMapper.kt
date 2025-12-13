@@ -5,7 +5,7 @@ import com.br.elton.tecnologia.controle_pedidos.domain.webhooks.dto.WebhookRespo
 
 object WebhookMapper {
 
-    fun toWebhook(webhook: Webhook, message: String? = null) : WebhookResponseDto {
+    fun toWebhookResponseDto(webhook: Webhook, message: String? = null) : WebhookResponseDto {
         return WebhookResponseDto(
             storeId = webhook.storeId,
             event = webhook.event,

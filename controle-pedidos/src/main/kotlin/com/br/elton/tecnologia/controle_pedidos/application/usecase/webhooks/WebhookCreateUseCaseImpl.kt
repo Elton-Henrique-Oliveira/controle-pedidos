@@ -1,8 +1,7 @@
-package com.br.elton.tecnologia.controle_pedidos.application.usecase.webhooks.impl
+package com.br.elton.tecnologia.controle_pedidos.application.usecase.webhooks
 
 import com.br.elton.tecnologia.controle_pedidos.application.gateway.webhooks.CreateWebhookGateway
 import com.br.elton.tecnologia.controle_pedidos.application.gateway.webhooks.FindWebhookByStoreIdAndEventGateway
-import com.br.elton.tecnologia.controle_pedidos.application.usecase.webhooks.WebhookCreateUseCase
 import com.br.elton.tecnologia.controle_pedidos.domain.webhooks.Webhook
 import com.br.elton.tecnologia.controle_pedidos.domain.webhooks.dto.WebhookCreateResponseDto
 import com.br.elton.tecnologia.controle_pedidos.domain.webhooks.dto.WebhookCreatedDto
@@ -33,16 +32,21 @@ class WebhookCreateUseCaseImpl(
         for (webhook in webhooksToCreate) {
             val findWebhook = findWebhookByStoreIdAndEventGateway.execute(webhook.storeId, webhook.event)
             if (findWebhook != null) {
-                webhookCreateFailed.add(WebhookMapper.toWebhook(webhook, "Webhok já existe para esse storeId=${webhook.storeId}/event=${webhook.event}"))
+                webhookCreateFailed.add(
+                    WebhookMapper.toWebhookResponseDto(
+                        webhook,
+                        "Webhok já existe para esse storeId=${webhook.storeId}/event=${webhook.event}"
+                    )
+                )
                 continue
             }
 
             try {
                 val saved = createWebhookGateway.execute(webhook)
-                webhookCreatedSuccess.add(WebhookMapper.toWebhook(saved))
+                webhookCreatedSuccess.add(WebhookMapper.toWebhookResponseDto(saved))
             } catch (ex: Exception) {
                 log.warn("Falha ao criar webhook (storeId=${webhook.storeId}, event=${webhook.event}): ${ex.message}", ex)
-                webhookCreateFailed.add(WebhookMapper.toWebhook(webhook, ex.message))
+                webhookCreateFailed.add(WebhookMapper.toWebhookResponseDto(webhook, ex.message))
             }
         }
 

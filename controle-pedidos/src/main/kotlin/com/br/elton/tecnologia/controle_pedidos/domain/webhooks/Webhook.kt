@@ -1,6 +1,6 @@
 package com.br.elton.tecnologia.controle_pedidos.domain.webhooks
 
-import com.br.elton.tecnologia.controle_pedidos.domain.order.enums.OrderStatus
+import com.br.elton.tecnologia.controle_pedidos.domain.webhooks.enums.WebhookEventsOptions
 import jakarta.persistence.*
 
 @Entity
@@ -13,10 +13,10 @@ data class Webhook(
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    var event: OrderStatus,
+    var event: WebhookEventsOptions,
 
-    @Column(nullable = false)
-    var callbackUrl: String,
+    @Column(nullable = true)
+    var callbackUrl: String? = null,
 
     @Column(nullable = false)
     var storeId: String

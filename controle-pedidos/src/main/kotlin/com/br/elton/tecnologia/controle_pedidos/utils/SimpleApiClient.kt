@@ -16,15 +16,15 @@ import org.springframework.web.client.RestClient
  * - Log básico de requisição/resposta
  * - Sem necessidade de herança/abstrações complexas
  */
-class SimpleApiClient(
-    baseUrl: String,
+class SimpleApiClient @JvmOverloads constructor(
+    baseUrl: String = "",
     defaultHeaders: Map<String, String> = emptyMap()
 ) {
     private val log = loggerFor<SimpleApiClient>()
 
     private val client: RestClient = RestClient.builder()
-        .baseUrl(baseUrl.trimEnd('/'))
         .apply { builder ->
+            if (baseUrl.isNotBlank()) builder.baseUrl(baseUrl.trimEnd('/'))
             if (defaultHeaders.isNotEmpty()) {
                 builder.defaultHeaders { headers ->
                     defaultHeaders.forEach { (k, v) -> headers.set(k, v) }
@@ -34,8 +34,7 @@ class SimpleApiClient(
         .requestInterceptor { request, body, execution ->
             val start = System.currentTimeMillis()
             try {
-                // Content-Type default para JSON quando tem corpo
-                if (body != null && body.isNotEmpty() && request.headers.contentType == null) {
+                if (body.isNotEmpty() == true && request.headers.contentType == null) {
                     request.headers.contentType = MediaType.APPLICATION_JSON
                 }
                 val response = execution.execute(request, body)
@@ -58,8 +57,7 @@ class SimpleApiClient(
                 "status" to status,
                 "latency" to "$durationMs ms"
             ).toString())
-        } catch (ignored: Exception) {
-            // evita falha de log impactar fluxo
+        } catch (_: Exception) {
         }
     }
 
@@ -67,7 +65,6 @@ class SimpleApiClient(
         extra?.forEach { (k, v) -> headers.set(k, v) }
     }
 
-    // GET
     fun <T : Any> get(path: String, responseType: Class<T>, headers: Map<String, String>? = null): T? =
         client.get()
             .uri(normalize(path))
@@ -75,16 +72,15 @@ class SimpleApiClient(
             .retrieve()
             .body(responseType)
 
-    // POST
     fun <Req : Any, Res : Any> post(path: String, body: Req?, responseType: Class<Res>, headers: Map<String, String>? = null): Res? =
         client.post()
             .uri(normalize(path))
+            .contentType(MediaType.APPLICATION_JSON)
             .headers(headersWith(headers))
             .let { if (body != null) it.body(body) else it }
             .retrieve()
             .body(responseType)
 
-    // PUT
     fun <Req : Any, Res : Any> put(path: String, body: Req?, responseType: Class<Res>, headers: Map<String, String>? = null): Res? =
         client.put()
             .uri(normalize(path))
@@ -93,7 +89,6 @@ class SimpleApiClient(
             .retrieve()
             .body(responseType)
 
-    // DELETE
     fun delete(path: String, headers: Map<String, String>? = null) {
         client.delete()
             .uri(normalize(path))
@@ -103,5 +98,6 @@ class SimpleApiClient(
     }
 
     private fun normalize(path: String): String =
-        if (path.startsWith("/")) path else "/$path"
+        if (path.startsWith("http://") || path.startsWith("https://")) path
+        else if (path.startsWith("/")) path else "/$path"
 }
