@@ -10,6 +10,6 @@ class FindOrderByIdGatewayImpl(
     private val orderRepository: OrderRepository
 ): FindOrderByIdGateway {
 
-    override fun execute(id: Long): Order =
-        orderRepository.findById(id).orElseThrow { OrderNotFound(id.toString()) }
+    override fun execute(id: Long): Order? =
+        orderRepository.findById(id).orElse(null)
 }
