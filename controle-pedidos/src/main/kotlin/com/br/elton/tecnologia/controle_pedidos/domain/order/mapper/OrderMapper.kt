@@ -9,7 +9,8 @@ object OrderMapper {
         return OrderResponseDto(
             id = order.id!!,
             storeId = order.storeId,
-            status = order.status
+            status = order.status,
+            marketplace = order.marketplace,
         )
     }
 }

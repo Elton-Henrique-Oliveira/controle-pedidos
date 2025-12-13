@@ -6,6 +6,7 @@ import com.br.elton.tecnologia.controle_pedidos.application.usecase.order.OrderC
 import com.br.elton.tecnologia.controle_pedidos.domain.order.Order
 import com.br.elton.tecnologia.controle_pedidos.domain.order.dto.OrderCreatedDto
 import com.br.elton.tecnologia.controle_pedidos.domain.order.dto.OrderResponseDto
+import com.br.elton.tecnologia.controle_pedidos.domain.order.enums.Marketplace
 import com.br.elton.tecnologia.controle_pedidos.domain.order.enums.OrderStatus
 import com.br.elton.tecnologia.controle_pedidos.domain.order.mapper.OrderMapper
 import com.br.elton.tecnologia.controle_pedidos.domain.webhooks.enums.WebhookEventsOptions
@@ -22,7 +23,8 @@ class OrderCreateUseCaseImpl(
 
         val order = Order(
             storeId = orderCreatedDto.storeId,
-            status = OrderStatus.CREATED
+            status = OrderStatus.CREATED,
+            marketplace = Marketplace.MERCADO_LIVRE,
         )
 
         val createdOrder = createOrderGateway.execute(order)

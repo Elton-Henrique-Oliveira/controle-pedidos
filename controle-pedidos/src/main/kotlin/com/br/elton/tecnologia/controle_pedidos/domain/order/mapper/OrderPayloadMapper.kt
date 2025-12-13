@@ -1,10 +1,11 @@
-package com.br.elton.tecnologia.controle_pedidos.infra.client.webhooks.order
+package com.br.elton.tecnologia.controle_pedidos.domain.order.mapper
 
 import com.br.elton.tecnologia.controle_pedidos.domain.webhooks.enums.WebhookEventsOptions
 import com.br.elton.tecnologia.controle_pedidos.domain.webhooks.mapper.PayloadOptionsMapper
 import com.br.elton.tecnologia.controle_pedidos.infra.client.webhooks.StrategyConstants
 import com.br.elton.tecnologia.controle_pedidos.infra.client.webhooks.WebhookEvent
 import com.br.elton.tecnologia.controle_pedidos.infra.client.webhooks.WebhookPayloadMapper
+import com.br.elton.tecnologia.controle_pedidos.infra.client.webhooks.order.OrderWebhookEvent
 import org.springframework.stereotype.Component
 
 @Component(StrategyConstants.ORDER_STATUS)
