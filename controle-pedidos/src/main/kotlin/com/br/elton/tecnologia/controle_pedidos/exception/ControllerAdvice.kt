@@ -1,11 +1,11 @@
-package com.br.elton.projeto_versionamento_api.exception
+package com.br.elton.tecnologia.controle_pedidos.exception
 
-import com.br.elton.projeto_versionamento_api.loggerFor
+import com.br.elton.tecnologia.controle_pedidos.loggerFor
+import com.br.elton.tecnologia.controle_pedidos.noDetailsMessage
 import org.springframework.beans.factory.annotation.Value
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.ControllerAdvice
 import org.springframework.web.bind.annotation.ExceptionHandler
-import reactor.core.publisher.Mono
 import java.util.UUID
 
 @ControllerAdvice
@@ -16,13 +16,13 @@ class ControllerAdvice(
     private val log = loggerFor<ControllerAdvice>()
 
     @ExceptionHandler(DefaultException::class)
-    fun handleDefaultException(ex: DefaultException): Mono<ResponseEntity<ExceptionDto>> {
+    fun handleDefaultException(ex: DefaultException): ResponseEntity<ExceptionDto> {
         log.error(ex.toString(), ex)
-        return Mono.just(ResponseEntity.status(ex.httpStatus).body(ex.toExceptionDto()))
+        return ResponseEntity.status(ex.httpStatus).body(ex.toExceptionDto())
     }
 
     @ExceptionHandler(Exception::class)
-    fun handleGenericException(ex: Exception): Mono<ResponseEntity<ExceptionDto>> {
+    fun handleGenericException(ex: Exception): ResponseEntity<ExceptionDto> {
         val detailedMessage = ex.message ?: noDetailsMessage
 
         val error =
@@ -35,6 +35,6 @@ class ControllerAdvice(
                 type = ExceptionType.UNEXPECTED,
             )
         log.error(error.toString(), ex)
-        return Mono.just(ResponseEntity.status(error.httpStatus).body(error.toExceptionDto()))
+        return ResponseEntity.status(error.httpStatus).body(error.toExceptionDto())
     }
 }

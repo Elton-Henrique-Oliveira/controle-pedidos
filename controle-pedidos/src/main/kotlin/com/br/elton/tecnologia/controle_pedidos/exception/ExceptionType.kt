@@ -1,4 +1,4 @@
-package com.br.elton.projeto_versionamento_api.exception
+package com.br.elton.tecnologia.controle_pedidos.exception
 
 enum class ExceptionType {
     DEFAULT,

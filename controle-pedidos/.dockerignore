@@ -1,17 +1,13 @@
-.gradle/
+# Exclude local build and VCS metadata from Docker build context
+.build/
 build/
 out/
 .gradle/
-.gradle/*
-.gradle
-.gradle-cache
-*.iml
-*.class
-*.jar
-.gradle
-.idea/
-.git/
-.gitignore
-**/local.properties
+!gradle/wrapper/**
+**/.idea/
+**/.vscode/
+**/*.iml
 **/.DS_Store
-
+**/.git/
+**/.gitignore
+**/node_modules/
