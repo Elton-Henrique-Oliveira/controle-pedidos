@@ -4,8 +4,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication
 import org.springframework.boot.runApplication
 
 @SpringBootApplication
-class ControlePedidosApplication
+class ReceiverApiApplication
 
 fun main(args: Array<String>) {
-	runApplication<ControlePedidosApplication>(*args)
+	runApplication<ReceiverApiApplication>(*args)
 }

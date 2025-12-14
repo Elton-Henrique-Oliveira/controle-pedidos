@@ -1,3 +1,4 @@
+version: "3.8"
 services:
   postgres:
     image: postgres:15
@@ -32,8 +33,7 @@ services:
     ports:
       - "8081:8081"
     depends_on:
-      postgres:
-        condition: service_healthy
+      - postgres
     restart: unless-stopped
 
   receiver:
@@ -52,8 +52,8 @@ services:
     ports:
       - "8082:8082"
     depends_on:
-      postgres:
-        condition: service_healthy
+      - postgres
+      - marketplace
     restart: unless-stopped
 
 volumes:
