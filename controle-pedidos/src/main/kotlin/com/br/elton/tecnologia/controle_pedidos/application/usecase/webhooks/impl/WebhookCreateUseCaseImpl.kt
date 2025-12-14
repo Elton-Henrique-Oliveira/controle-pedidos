@@ -1,7 +1,8 @@
-package com.br.elton.tecnologia.controle_pedidos.application.usecase.webhooks
+package com.br.elton.tecnologia.controle_pedidos.application.usecase.webhooks.impl
 
 import com.br.elton.tecnologia.controle_pedidos.application.gateway.webhooks.CreateWebhookGateway
 import com.br.elton.tecnologia.controle_pedidos.application.gateway.webhooks.FindWebhookByStoreIdAndEventGateway
+import com.br.elton.tecnologia.controle_pedidos.application.usecase.webhooks.WebhookCreateUseCase
 import com.br.elton.tecnologia.controle_pedidos.domain.webhooks.Webhook
 import com.br.elton.tecnologia.controle_pedidos.domain.webhooks.dto.WebhookCreateResponseDto
 import com.br.elton.tecnologia.controle_pedidos.domain.webhooks.dto.WebhookCreatedDto

@@ -1,4 +1,4 @@
-package com.br.elton.tecnologia.controle_pedidos
+package com.br.elton.tecnologia.controle_pedidos.utils
 
 import org.slf4j.Logger
 import org.slf4j.LoggerFactory

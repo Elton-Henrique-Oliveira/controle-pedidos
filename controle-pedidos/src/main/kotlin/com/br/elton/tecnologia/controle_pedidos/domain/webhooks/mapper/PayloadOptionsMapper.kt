@@ -8,12 +8,16 @@ object PayloadOptionsMapper {
 
     fun execute(
         eventOption: WebhookEventsOptions,
-        orderId: String = "order_123",
-        storeId: String = "store_001"
+        orderId: String,
+        storeId: String
     ): WebhookDispatchOrderDto {
         val eventValue = when (eventOption) {
             WebhookEventsOptions.ORDER_CREATED -> "order.created"
             WebhookEventsOptions.ORDER_PAID -> "order.paid"
+            WebhookEventsOptions.ORDER_PENDING_BILLING -> "order.pending_billing"
+            WebhookEventsOptions.ORDER_BILLED -> "order.billed"
+            WebhookEventsOptions.ORDER_READY -> "order.ready"
+            WebhookEventsOptions.ORDER_SHIPPED -> "order.shipped"
         }
 
         val timestamp = LocalDateTime.now().toString()

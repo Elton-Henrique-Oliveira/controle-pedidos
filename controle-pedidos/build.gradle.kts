@@ -9,7 +9,7 @@ plugins {
 
 group = "com.elton.tecnologia"
 version = "0.0.1-SNAPSHOT"
-description = "Projeto para Subir controle de pedidos feitos simulando um marketplace"
+description = "Microserviço para simular um controle de pedidos e webhooks."
 
 java {
 	toolchain {

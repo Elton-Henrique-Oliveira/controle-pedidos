@@ -1,4 +1,4 @@
-package com.br.elton.tecnologia.controle_pedidos.application.usecase.webhooks.impl
+package com.br.elton.tecnologia.controle_pedidos.application.usecase.webhooks
 
 import com.br.elton.tecnologia.controle_pedidos.domain.webhooks.dto.WebhookResponseDto
 import com.br.elton.tecnologia.controle_pedidos.domain.webhooks.enums.WebhookEventsOptions

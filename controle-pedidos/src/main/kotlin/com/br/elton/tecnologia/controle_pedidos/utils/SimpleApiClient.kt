@@ -1,6 +1,5 @@
 package com.br.elton.tecnologia.controle_pedidos.utils
 
-import com.br.elton.tecnologia.controle_pedidos.loggerFor
 import org.springframework.http.HttpHeaders
 import org.springframework.http.HttpMethod
 import org.springframework.http.MediaType

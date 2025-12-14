@@ -7,5 +7,5 @@ import org.springframework.stereotype.Repository
 @Repository
 interface OrderRepository : JpaRepository<Order, Long> {
 
-    fun findByStoreId(storeId: Long): List<Order>
+    fun findByStoreId(storeId: String): List<Order>
 }

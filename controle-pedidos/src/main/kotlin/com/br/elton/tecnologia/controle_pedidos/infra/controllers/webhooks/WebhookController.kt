@@ -1,7 +1,7 @@
 package com.br.elton.tecnologia.controle_pedidos.infra.controllers.webhooks
 
 import com.br.elton.tecnologia.controle_pedidos.application.usecase.webhooks.WebhookCreateUseCase
-import com.br.elton.tecnologia.controle_pedidos.application.usecase.webhooks.impl.WebhookUpdateUrlCallbackUseCase
+import com.br.elton.tecnologia.controle_pedidos.application.usecase.webhooks.WebhookUpdateUrlCallbackUseCase
 import com.br.elton.tecnologia.controle_pedidos.domain.webhooks.dto.WebhookCreateResponseDto
 import com.br.elton.tecnologia.controle_pedidos.domain.webhooks.dto.WebhookCreatedDto
 import com.br.elton.tecnologia.controle_pedidos.domain.webhooks.dto.WebhookResponseDto

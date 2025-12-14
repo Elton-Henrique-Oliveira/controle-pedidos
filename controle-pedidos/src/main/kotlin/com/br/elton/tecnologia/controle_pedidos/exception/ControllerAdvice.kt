@@ -1,7 +1,7 @@
 package com.br.elton.tecnologia.controle_pedidos.exception
 
-import com.br.elton.tecnologia.controle_pedidos.loggerFor
-import com.br.elton.tecnologia.controle_pedidos.noDetailsMessage
+import com.br.elton.tecnologia.controle_pedidos.utils.loggerFor
+import com.br.elton.tecnologia.controle_pedidos.utils.noDetailsMessage
 import org.springframework.beans.factory.annotation.Value
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.ControllerAdvice

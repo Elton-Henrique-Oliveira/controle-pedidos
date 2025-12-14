@@ -2,6 +2,7 @@ package com.br.elton.tecnologia.controle_pedidos.application.usecase.webhooks.im
 
 import com.br.elton.tecnologia.controle_pedidos.application.gateway.webhooks.FindWebhookByStoreIdAndEventGateway
 import com.br.elton.tecnologia.controle_pedidos.application.gateway.webhooks.UpdateWebhookCallbackUrlGateway
+import com.br.elton.tecnologia.controle_pedidos.application.usecase.webhooks.WebhookUpdateUrlCallbackUseCase
 import com.br.elton.tecnologia.controle_pedidos.domain.webhooks.dto.WebhookResponseDto
 import com.br.elton.tecnologia.controle_pedidos.domain.webhooks.enums.WebhookEventsOptions
 import com.br.elton.tecnologia.controle_pedidos.domain.webhooks.exeption.WebhookNotFoundByStoreIdAndEvent
