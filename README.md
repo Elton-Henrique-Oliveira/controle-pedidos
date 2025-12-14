@@ -282,3 +282,15 @@ SELECT * FROM webhooks;
 - Armazena os pedidos recebidos pelo serviço `receiver_api`.
 - Útil para validar se o receiver processou o pedido enviado pelo marketplace.
 - Se não encontrar registros aqui, significa que o receiver não processou o pedido.
+
+## Códigos de Erro Customizados (internalCode)
+
+Abaixo estão listados os erros customizados lançados pelo sistema, com seus respectivos códigos internos (`internalCode`) e mensagens amigáveis:
+
+| Nome da Exceção                        | internalCode      | Descrição (friendlyMessage)                                      |
+|-----------------------------------------|------------------|------------------------------------------------------------------|
+| OrderNotFound (marketplace_api)         | ERR_ORDER_001    | Pedido não encontrado para o id: {id}                            |
+| InvalidOrderStatusTransition            | ERR_ORDER_002    | Transição de status inválida de {current} para {next}            |
+| WebhookNotFoundByStoreIdAndEvent        | ERR_WEBHOOK_002  | Webhook não encontrado para o storeId: {storeId} e event: {event}|
+| WebhookNotFound                        | ERR_WEBHOOK_001  | Webhook não encontrado para o storeId: {id}                      |
+| OrderNotFound (receiver_api)            | ERR_ORDER_001    | Pedido não encontrado para o id: {id}                            |
