@@ -3,7 +3,6 @@ package com.br.elton.tecnologia.controle_pedidos.infra.client.webhooks
 import com.br.elton.tecnologia.controle_pedidos.application.gateway.webhooks.FindWebhookByStoreIdAndEventGateway
 import com.br.elton.tecnologia.controle_pedidos.application.gateway.webhooks.GenericWebhookDispatcher
 import com.br.elton.tecnologia.controle_pedidos.application.usecase.webhooks.logs.SaveWebhookLogUseCase
-import com.br.elton.tecnologia.controle_pedidos.domain.webhooks.WebhookLogs
 import com.br.elton.tecnologia.controle_pedidos.domain.webhooks.enums.WebhookLogsStatus
 import com.br.elton.tecnologia.controle_pedidos.infra.client.webhooks.order.OrderWebhookEvent
 import com.br.elton.tecnologia.controle_pedidos.utils.SimpleApiClient
@@ -65,7 +64,8 @@ class DefaultWebhookDispatcherClient(
             } catch (ex: Exception) {
                 logger.warn("Failed to dispatch webhook to {} for storeId={} eventKey={}: {}", url, event.storeId, event.event, ex.message)
                 logger.debug("Dispatch exception", ex)
-                errorMessage = ex.message.toString()
+                val msg = ex.message ?: ""
+                errorMessage = msg.take(250)
             }
             saveWebhookLogUseCase.execute(event.storeId, orderEvent!!.orderId.toString(), event.event, status, errorMessage)
         }
