@@ -27,4 +27,24 @@ class MercadoLivreOrderStatusRule : OrderStatusRule {
             throw InvalidOrderStatusTransition(null, current, next)
         }
     }
+
+    override fun orderedStatuses(): List<OrderStatus> {
+        val allDestinations = allowedTransitions.values.flatten().toSet()
+        val start = allowedTransitions.keys.firstOrNull { it !in allDestinations } ?: allowedTransitions.keys.firstOrNull()
+        ?: return emptyList()
+
+        val visited = linkedSetOf<OrderStatus>()
+        fun dfs(node: OrderStatus) {
+            if (!visited.add(node)) return
+            val nexts = allowedTransitions[node]?.toList()?.sortedBy { it.ordinal } ?: emptyList()
+            for (n in nexts) dfs(n)
+        }
+
+        dfs(start)
+
+        val allNodes = allowedTransitions.keys + allDestinations
+        for (node in allNodes) dfs(node)
+
+        return visited.toList()
+    }
 }

@@ -7,4 +7,6 @@ interface OrderStatusRule {
     fun supports(marketplace: Marketplace): Boolean
 
     fun validate(current: OrderStatus, next: OrderStatus)
+
+    fun orderedStatuses(): List<OrderStatus> = emptyList()
 }

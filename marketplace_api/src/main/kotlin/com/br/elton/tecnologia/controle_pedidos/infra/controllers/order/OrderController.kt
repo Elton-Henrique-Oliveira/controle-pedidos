@@ -1,10 +1,12 @@
 package com.br.elton.tecnologia.controle_pedidos.infra.controllers.order
 
+import com.br.elton.tecnologia.controle_pedidos.application.usecase.order.ListStatusByMarketplaceUseCase
 import com.br.elton.tecnologia.controle_pedidos.application.usecase.order.OrderCreateUseCase
 import com.br.elton.tecnologia.controle_pedidos.application.usecase.order.OrderFindUseCase
 import com.br.elton.tecnologia.controle_pedidos.application.usecase.order.OrderUpdateUseCase
 import com.br.elton.tecnologia.controle_pedidos.domain.order.dto.OrderCreatedDto
 import com.br.elton.tecnologia.controle_pedidos.domain.order.dto.OrderResponseDto
+import com.br.elton.tecnologia.controle_pedidos.domain.order.enums.Marketplace
 import com.br.elton.tecnologia.controle_pedidos.domain.order.enums.OrderStatus
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
@@ -24,6 +26,7 @@ class OrderController(
     private val orderCreateUseCase: OrderCreateUseCase,
     private val orderFindUseCase: OrderFindUseCase,
     private val orderUpdateUseCase: OrderUpdateUseCase,
+    private val listStatusByMarketplaceUseCase: ListStatusByMarketplaceUseCase,
 ) {
 
     @PostMapping
@@ -56,6 +59,15 @@ class OrderController(
         @RequestBody orderStatus: OrderStatus
     ): ResponseEntity<OrderResponseDto>{
         val result = orderUpdateUseCase.execute(id.toLong(), orderStatus)
+        return ResponseEntity.ok(result)
+    }
+
+    @GetMapping("/status/{marketplace}")
+    @ResponseStatus(HttpStatus.OK)
+    fun getStatusByMarketplace(
+        @PathVariable marketplace: Marketplace,
+    ): ResponseEntity<List<OrderStatus>>{
+        val result = listStatusByMarketplaceUseCase.execute(marketplace)
         return ResponseEntity.ok(result)
     }
 }
