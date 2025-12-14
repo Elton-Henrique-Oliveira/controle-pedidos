@@ -17,11 +17,11 @@ services:
       retries: 5
     restart: unless-stopped
 
-  pedidos:
+  marketplace:
     build:
-      context: ./controle-pedidos
+      context: ./marketplace_api
       dockerfile: Dockerfile
-    container_name: controle_pedidos
+    container_name: marketplace
     environment:
       - SERVER_PORT=8081
       - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/controle
@@ -36,11 +36,11 @@ services:
         condition: service_healthy
     restart: unless-stopped
 
-  webhooks:
+  receiver:
     build:
-      context: ./controle-webhooks
+      context: ./receiver_api
       dockerfile: Dockerfile
-    container_name: controle_webhooks
+    container_name: receiver
     environment:
       - SERVER_PORT=8082
       - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/controle
@@ -48,6 +48,7 @@ services:
       - SPRING_DATASOURCE_PASSWORD=postgres
       - SPRING_JPA_HIBERNATE_DDL_AUTO=update
       - JAVA_TOOL_OPTIONS=-XX:+UseContainerSupport -XX:MaxRAMPercentage=75.0 -XX:InitialRAMPercentage=50.0 -XX:+AlwaysActAsServerClassMachine
+      - MARKETPLACE_URL=http://marketplace:8081
     ports:
       - "8082:8082"
     depends_on:

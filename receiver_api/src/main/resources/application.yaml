@@ -25,4 +25,4 @@ management:
         include: health,info
 client:
   order-service:
-    base-url: "http://localhost:8081/orders"
+    base-url: ${MARKETPLACE_URL:"http://localhost:8081/orders"}

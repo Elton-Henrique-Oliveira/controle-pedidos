@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CopilotDiffPersistence">
+    <option name="pendingDiffs">
+      <map>
+        <entry key="$PROJECT_DIR$/controle-pedidos/src/main/kotlin/com/br/elton/projeto_versionamento_api/Constants.kt">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/controle-pedidos/src/main/kotlin/com/br/elton/projeto_versionamento_api/Constants.kt" />
+              <option name="updatedContent" value="package com.br.elton.projeto_versionamento_api&#10;&#10;const val noDetailsMessage = &quot;Sem detalhes disponíveis&quot;&#10;" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/controle-pedidos/src/main/kotlin/com/br/elton/projeto_versionamento_api/Logging.kt">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/controle-pedidos/src/main/kotlin/com/br/elton/projeto_versionamento_api/Logging.kt" />
+              <option name="updatedContent" value="package com.br.elton.projeto_versionamento_api&#10;&#10;import org.slf4j.Logger&#10;import org.slf4j.LoggerFactory&#10;&#10;inline fun &lt;reified T&gt; loggerFor(): Logger = LoggerFactory.getLogger(T::class.java)&#10;" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/controle-pedidos/src/main/kotlin/com/elton/tecnologia/controle_pedidos/config/DataInitializer.kt">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/controle-pedidos/src/main/kotlin/com/elton/tecnologia/controle_pedidos/config/DataInitializer.kt" />
+              <option name="updatedContent" value="package com.elton.tecnologia.controle_pedidos.config&#10;&#10;import com.elton.tecnologia.controle_pedidos.domain.Pedido&#10;import com.elton.tecnologia.controle_pedidos.repository.PedidoRepository&#10;import org.slf4j.LoggerFactory&#10;import org.springframework.boot.CommandLineRunner&#10;import org.springframework.stereotype.Component&#10;&#10;@Component&#10;class DataInitializer(private val pedidoRepository: PedidoRepository) : CommandLineRunner {&#10;    private val log = LoggerFactory.getLogger(DataInitializer::class.java)&#10;&#10;    override fun run(vararg args: String?) {&#10;        log.info(&quot;Starting DataInitializer...&quot;)&#10;        val sample = Pedido(descricao = &quot;Pedido de teste&quot;, valor = 123.45)&#10;        val saved = pedidoRepository.save(sample)&#10;        log.info(&quot;Saved pedido with id={}&quot;, saved.id)&#10;&#10;        val found = pedidoRepository.findById(saved.id!!)&#10;        log.info(&quot;Found pedido: {}&quot;, found.orElse(null))&#10;    }&#10;}&#10;" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/controle-pedidos/src/main/kotlin/com/elton/tecnologia/controle_pedidos/domain/Pedido.kt">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/controle-pedidos/src/main/kotlin/com/elton/tecnologia/controle_pedidos/domain/Pedido.kt" />
+              <option name="updatedContent" value="package com.elton.tecnologia.controle_pedidos.domain&#10;&#10;import jakarta.persistence.*&#10;import java.time.OffsetDateTime&#10;&#10;@Entity&#10;@Table(name = &quot;pedidos&quot;)&#10;data class Pedido(&#10;    @Id&#10;    @GeneratedValue(strategy = GenerationType.IDENTITY)&#10;    val id: Long? = null,&#10;&#10;    @Column(nullable = false)&#10;    var descricao: String,&#10;&#10;    @Column(nullable = false)&#10;    var valor: Double,&#10;&#10;    @Column(nullable = false)&#10;    var criadoEm: OffsetDateTime = OffsetDateTime.now()&#10;)&#10;" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/controle-pedidos/src/main/kotlin/com/elton/tecnologia/controle_pedidos/exception/ControllerAdvice.kt">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/controle-pedidos/src/main/kotlin/com/elton/tecnologia/controle_pedidos/exception/ControllerAdvice.kt" />
+              <option name="originalContent" value="package com.br.elton.projeto_versionamento_api.exception&#10;&#10;import com.br.elton.projeto_versionamento_api.loggerFor&#10;import org.springframework.beans.factory.annotation.Value&#10;import org.springframework.http.ResponseEntity&#10;import org.springframework.web.bind.annotation.ControllerAdvice&#10;import org.springframework.web.bind.annotation.ExceptionHandler&#10;import reactor.core.publisher.Mono&#10;import java.util.UUID&#10;&#10;@ControllerAdvice&#10;class ControllerAdvice(&#10;    @Value(&quot;\${spring.profiles.active:local}&quot;)&#10;    private val profile: String,&#10;) {&#10;    private val log = loggerFor&lt;ControllerAdvice&gt;()&#10;&#10;    @ExceptionHandler(DefaultException::class)&#10;    fun handleDefaultException(ex: DefaultException): Mono&lt;ResponseEntity&lt;ExceptionDto&gt;&gt; {&#10;        log.error(ex.toString(), ex)&#10;        return Mono.just(ResponseEntity.status(ex.httpStatus).body(ex.toExceptionDto()))&#10;    }&#10;&#10;    @ExceptionHandler(Exception::class)&#10;    fun handleGenericException(ex: Exception): Mono&lt;ResponseEntity&lt;ExceptionDto&gt;&gt; {&#10;        val detailedMessage = ex.message ?: noDetailsMessage&#10;&#10;        val error =&#10;            DefaultException(&#10;                httpStatus = 500,&#10;                message = detailedMessage,&#10;                internalCode = &quot;ERR_DFL_500&quot;,&#10;                friendlyMessage = &quot;Ocorreu um erro inesperado na aplicação&quot;,&#10;                internalTraceId = UUID.randomUUID(),&#10;                type = ExceptionType.UNEXPECTED,&#10;            )&#10;        log.error(error.toString(), ex)&#10;        return Mono.just(ResponseEntity.status(error.httpStatus).body(error.toExceptionDto()))&#10;    }&#10;}&#10;" />
+              <option name="updatedContent" value="package com.br.elton.projeto_versionamento_api.exception&#13;&#10;&#13;&#10;import com.br.elton.projeto_versionamento_api.loggerFor&#13;&#10;import org.springframework.beans.factory.annotation.Value&#13;&#10;import org.springframework.http.ResponseEntity&#13;&#10;import org.springframework.web.bind.annotation.ControllerAdvice&#13;&#10;import org.springframework.web.bind.annotation.ExceptionHandler&#13;&#10;import java.util.UUID&#13;&#10;&#13;&#10;@ControllerAdvice&#13;&#10;class ControllerAdvice(&#13;&#10;    @Value(&quot;\${spring.profiles.active:local}&quot;)&#13;&#10;    private val profile: String,&#13;&#10;) {&#13;&#10;    private val log = loggerFor&lt;ControllerAdvice&gt;()&#13;&#10;&#13;&#10;    @ExceptionHandler(DefaultException::class)&#13;&#10;    fun handleDefaultException(ex: DefaultException): ResponseEntity&lt;ExceptionDto&gt; {&#13;&#10;        log.error(ex.toString(), ex)&#13;&#10;        return ResponseEntity.status(ex.httpStatus).body(ex.toExceptionDto())&#13;&#10;    }&#13;&#10;&#13;&#10;    @ExceptionHandler(Exception::class)&#13;&#10;    fun handleGenericException(ex: Exception): ResponseEntity&lt;ExceptionDto&gt; {&#13;&#10;        val detailedMessage = ex.message ?: noDetailsMessage&#13;&#10;&#13;&#10;        val error =&#13;&#10;            DefaultException(&#13;&#10;                httpStatus = 500,&#13;&#10;                message = detailedMessage,&#13;&#10;                internalCode = &quot;ERR_DFL_500&quot;,&#13;&#10;                friendlyMessage = &quot;Ocorreu um erro inesperado na aplicação&quot;,&#13;&#10;                internalTraceId = UUID.randomUUID(),&#13;&#10;                type = ExceptionType.UNEXPECTED,&#13;&#10;            )&#13;&#10;        log.error(error.toString(), ex)&#13;&#10;        return ResponseEntity.status(error.httpStatus).body(error.toExceptionDto())&#13;&#10;    }&#13;&#10;}" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/controle-pedidos/src/main/kotlin/com/elton/tecnologia/controle_pedidos/repository/PedidoRepository.kt">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/controle-pedidos/src/main/kotlin/com/elton/tecnologia/controle_pedidos/repository/PedidoRepository.kt" />
+              <option name="updatedContent" value="package com.elton.tecnologia.controle_pedidos.repository&#10;&#10;import com.elton.tecnologia.controle_pedidos.domain.Pedido&#10;import org.springframework.data.jpa.repository.JpaRepository&#10;import org.springframework.stereotype.Repository&#10;&#10;@Repository&#10;interface PedidoRepository : JpaRepository&lt;Pedido, Long&gt;&#10;" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/controle-webhooks/src/main/kotlin/com/br/elton/projeto_versionamento_api/Logging.kt">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/controle-webhooks/src/main/kotlin/com/br/elton/projeto_versionamento_api/Logging.kt" />
+              <option name="updatedContent" value="// ...existing code...&#10;package com.br.elton.projeto_versionamento_api&#10;&#10;import org.slf4j.Logger&#10;import org.slf4j.LoggerFactory&#10;&#10;inline fun &lt;reified T&gt; loggerFor(): Logger = LoggerFactory.getLogger(T::class.java)&#10;" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>

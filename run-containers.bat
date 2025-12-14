@@ -1,5 +1,5 @@
 @echo off
-REM run-containers.bat - inicia os containers definidos em docker-compose.yml (Windows cmd.exe)
+REM  docker-compose up --build - inicia os containers definidos em docker-compose.yml (Windows cmd.exe)
 cd /d "%~dp0"
 echo Building and starting containers...
 REM Tenta usar "docker compose" (v2+), se falhar usa o fallback "docker-compose"
