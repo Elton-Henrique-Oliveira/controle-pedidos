@@ -7,6 +7,7 @@ import com.br.elton.tecnologia.controle_webhooks.application.usecase.order.Proce
 import com.br.elton.tecnologia.controle_webhooks.domain.order.mapper.ReceiverOrderMapper
 import com.br.elton.tecnologia.controle_webhooks.domain.order.mapper.ReceiverWebhookMapper
 import com.br.elton.tecnologia.controle_webhooks.infra.client.order.dto.OrderWebhookEventResponse
+import org.slf4j.LoggerFactory
 import org.springframework.stereotype.Service
 
 @Service
@@ -16,12 +17,16 @@ class ProcesserReceiverOrderWebhookUseCaseImpl(
     private val saveReceiverWebhooksGateway: SaveReceiverWebhooksGateway
 ) : ProcesserReceiverOrderWebhookUseCase {
 
+    private val log = LoggerFactory.getLogger(javaClass)
+
     override fun execute(orderWebhookResponse: OrderWebhookEventResponse) {
         val order = findOrderByIdGateway.execute(orderWebhookResponse.orderId)
 
         val message = if (order == null) {
+            log.info("Order not found in Orders api for id: ${orderWebhookResponse.orderId}")
             "Order not found in Orders api"
         } else {
+            log.info("Saved Order: $order")
             saveReceiverOrderGateway.execute(ReceiverOrderMapper.toReceiverOrder(order))
             null
         }
