@@ -3,7 +3,7 @@ package com.br.elton.tecnologia.controle_pedidos.application.usecase.order.impl
 import com.br.elton.tecnologia.controle_pedidos.application.gateway.order.FindOrderByIdGateway
 import com.br.elton.tecnologia.controle_pedidos.application.gateway.order.UpdateOrderGateway
 import com.br.elton.tecnologia.controle_pedidos.application.gateway.webhooks.GenericWebhookDispatcher
-import com.br.elton.tecnologia.controle_pedidos.application.usecase.order.OrderStatusRuleResolver
+import com.br.elton.tecnologia.controle_pedidos.domain.order.rules.OrderStatusRuleResolver
 import com.br.elton.tecnologia.controle_pedidos.application.usecase.order.OrderUpdateUseCase
 import com.br.elton.tecnologia.controle_pedidos.domain.order.dto.OrderResponseDto
 import com.br.elton.tecnologia.controle_pedidos.domain.order.enums.OrderStatus

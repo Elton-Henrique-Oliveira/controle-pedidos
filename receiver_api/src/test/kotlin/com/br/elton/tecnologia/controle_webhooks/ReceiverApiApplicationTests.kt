@@ -1,10 +1,10 @@
-package com.elton.tecnologia.controle_pedidos
+package com.br.elton.tecnologia.controle_webhooks
 
 import org.junit.jupiter.api.Test
 import org.springframework.boot.test.context.SpringBootTest
 
 @SpringBootTest
-class ControlePedidosApplicationTests {
+class ReceiverApiApplicationTests {
 
 	@Test
 	fun contextLoads() {

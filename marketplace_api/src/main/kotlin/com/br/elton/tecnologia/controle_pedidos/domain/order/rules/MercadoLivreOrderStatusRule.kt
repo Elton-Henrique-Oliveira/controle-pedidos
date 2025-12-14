@@ -1,6 +1,5 @@
 package com.br.elton.tecnologia.controle_pedidos.domain.order.rules
 
-import com.br.elton.tecnologia.controle_pedidos.application.usecase.order.OrderStatusRule
 import com.br.elton.tecnologia.controle_pedidos.domain.order.enums.Marketplace
 import com.br.elton.tecnologia.controle_pedidos.domain.order.enums.OrderStatus
 import com.br.elton.tecnologia.controle_pedidos.domain.order.exeption.InvalidOrderStatusTransition
@@ -21,9 +20,8 @@ class MercadoLivreOrderStatusRule : OrderStatusRule {
     override fun supports(marketplace: Marketplace): Boolean = marketplace == Marketplace.MERCADO_LIVRE
 
     override fun validate(current: OrderStatus, next: OrderStatus) {
-        if (current == next) return
         val nextAllowed = allowedTransitions[current] ?: emptySet()
-        if (!nextAllowed.contains(next)) {
+        if (!nextAllowed.contains(next) || current == next) {
             throw InvalidOrderStatusTransition(null, current, next)
         }
     }

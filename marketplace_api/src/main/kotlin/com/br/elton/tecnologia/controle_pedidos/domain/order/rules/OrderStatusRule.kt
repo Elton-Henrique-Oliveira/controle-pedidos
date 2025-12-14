@@ -1,4 +1,4 @@
-package com.br.elton.tecnologia.controle_pedidos.application.usecase.order
+package com.br.elton.tecnologia.controle_pedidos.domain.order.rules
 
 import com.br.elton.tecnologia.controle_pedidos.domain.order.enums.Marketplace
 import com.br.elton.tecnologia.controle_pedidos.domain.order.enums.OrderStatus
